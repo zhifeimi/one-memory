@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://one-memory.dev/schemas/handoff-v1.schema.json",
+  "title": "One Memory Handoff v1",
+  "type": "object",
+  "required": ["schema_version", "id", "parent_ids", "project_id", "task_id", "device_id", "created_at", "objective", "git", "redaction_status"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "format": "uuid" },
+    "parent_ids": { "type": "array", "items": { "type": "string", "format": "uuid" }, "uniqueItems": true },
+    "project_id": { "type": "string", "format": "uuid" },
+    "task_id": { "type": "string", "format": "uuid" },
+    "device_id": { "type": "string", "format": "uuid" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "objective": { "type": "string" },
+    "success_criteria": { "$ref": "#/$defs/strings" },
+    "constraints": { "$ref": "#/$defs/strings" },
+    "reported_progress": { "$ref": "#/$defs/strings" },
+    "decisions": { "$ref": "#/$defs/strings" },
+    "investigations": { "$ref": "#/$defs/strings" },
+    "blockers": { "$ref": "#/$defs/strings" },
+    "next_actions": { "$ref": "#/$defs/strings" },
+    "do_not_redo": { "$ref": "#/$defs/strings" },
+    "source_session_ids": { "$ref": "#/$defs/strings" },
+    "git": { "type": "object", "required": ["state_digest", "observed_at", "dirty"], "properties": { "state_digest": { "type": "string" }, "observed_at": { "type": "string", "format": "date-time" }, "dirty": { "type": "boolean" } } },
+    "redaction_status": { "type": "string" }
+  },
+  "$defs": { "strings": { "type": "array", "items": { "type": "string" } } }
+}
+

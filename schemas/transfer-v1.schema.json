@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://one-memory.dev/schemas/transfer-v1.schema.json",
+  "title": "One Memory Verified Transfer v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "id", "project_id", "task_id", "created_at", "status",
+    "dry_run", "source_provider", "source_version", "source_session_id", "source_path",
+    "source_sha256", "target_provider", "target_version", "target_session_id", "target_path",
+    "portable_events", "context_events", "fidelity_percent", "unavailable_state",
+    "capability_warnings", "resume_command", "git_state_digest", "event_map", "capsule"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "format": "uuid" },
+    "project_id": { "type": "string" },
+    "task_id": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "status": { "enum": ["preparing", "dry-run", "verified", "failed"] },
+    "dry_run": { "type": "boolean" },
+    "source_provider": { "enum": ["claude", "codex"] },
+    "source_version": { "type": "string" },
+    "source_session_id": { "type": "string" },
+    "source_path": { "type": "string" },
+    "source_sha256": { "$ref": "#/$defs/sha256" },
+    "target_provider": { "enum": ["claude", "codex"] },
+    "target_version": { "type": "string" },
+    "target_session_id": { "type": "string", "format": "uuid" },
+    "target_path": { "type": "string" },
+    "target_sha256": { "oneOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+    "parent_transfer_id": { "type": ["string", "null"] },
+    "portable_events": { "type": "integer", "minimum": 1 },
+    "context_events": { "type": "integer", "minimum": 1 },
+    "fidelity_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+    "compaction_boundary": { "type": ["integer", "null"], "minimum": 0 },
+    "unavailable_state": { "$ref": "#/$defs/strings" },
+    "capability_warnings": { "$ref": "#/$defs/strings" },
+    "resume_command": { "$ref": "#/$defs/strings" },
+    "git_state_digest": { "$ref": "#/$defs/sha256" },
+    "event_map": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["canonical_event_id", "source_ordinal", "target_ordinal", "canonical_hash"],
+        "properties": {
+          "canonical_event_id": { "$ref": "#/$defs/sha256" },
+          "source_ordinal": { "type": "integer", "minimum": 0 },
+          "target_ordinal": { "type": "integer", "minimum": 0 },
+          "canonical_hash": { "$ref": "#/$defs/sha256" }
+        }
+      }
+    },
+    "capsule": { "type": "object" }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "strings": { "type": "array", "items": { "type": "string" } }
+  }
+}

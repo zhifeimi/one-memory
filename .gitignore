@@ -1,0 +1,8 @@
+/target/
+.DS_Store
+.one-memory/HANDOFF.md
+.one-memory/HANDOFF.json
+*.one-memory-backup-*
+*.one-memory-recovery.json
+*.one-memory-request.json
+*.one-memory-grant.json

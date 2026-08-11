@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://one-memory.dev/schemas/sync-envelope-v1.schema.json",
+  "title": "One Memory Sync Envelope v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "object_id", "project_id", "origin_device_id", "sequence", "key_id", "nonce", "ciphertext", "signing_public_key", "signature"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "object_id": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "project_id": { "type": "string", "format": "uuid" },
+    "origin_device_id": { "type": "string", "format": "uuid" },
+    "sequence": { "type": "integer", "minimum": 1 },
+    "key_id": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+    "nonce": { "type": "string", "contentEncoding": "base64" },
+    "ciphertext": { "type": "string", "contentEncoding": "base64" },
+    "signing_public_key": { "type": "string", "contentEncoding": "base64" },
+    "signature": { "type": "string", "contentEncoding": "base64" }
+  }
+}
+

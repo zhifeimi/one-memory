@@ -1,0 +1,8 @@
+{"type":"session_meta","timestamp":"2026-08-11T00:02:00Z","payload":{"id":"codex-fixture-0.147","session_id":"codex-fixture-0.147","cwd":"__PROJECT__","cli_version":"0.147.0-alpha.6.5"}}
+{"type":"response_item","timestamp":"2026-08-11T00:02:30Z","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"Continue the atomic rotation task."}]}}
+{"type":"response_item","timestamp":"2026-08-11T00:02:45Z","payload":{"type":"reasoning","summary":[{"type":"summary_text","text":"Visible reasoning: validate the race with a focused test."}],"encrypted_content":"opaque-provider-fixture"}}
+{"type":"response_item","timestamp":"2026-08-11T00:03:00Z","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"The next action is to run the rotation tests."}]}}
+{"type":"response_item","timestamp":"2026-08-11T00:04:00Z","payload":{"type":"function_call","call_id":"call-1","name":"exec_command","arguments":"{\"cmd\":\"cargo test\"}"}}
+{"type":"response_item","timestamp":"2026-08-11T00:05:00Z","payload":{"type":"function_call_output","call_id":"call-1","output":"{\"exit_code\":0,\"output\":\"test result: ok\"}"}}
+{"type":"compacted","timestamp":"2026-08-11T00:06:00Z","payload":{"message":"Earlier context established atomic rotation and passing tests.","replacement_history":[],"window_id":1}}
+{"type":"response_item","timestamp":"2026-08-11T00:07:00Z","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Next inspect the concurrent invalidation edge case."}]}}
