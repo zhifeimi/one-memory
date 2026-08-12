@@ -20,7 +20,7 @@ directories = "6.0"
 ed25519-dalek = "2.1"
 getrandom = "0.3"
 hex = "0.4"
-hkdf = "0.12"
+hkdf = "0.13"
 hmac = "0.12"
 keyring = { version = "3.6", features = ["apple-native"] }
 regex = "1.12"
